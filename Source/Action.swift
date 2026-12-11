@@ -332,6 +332,11 @@ extension WisdomHUDActionView: WisdomHUDActionContextable {
         return self
     }
     
+    func setTitleFont(font: UIFont)->Self {
+        titleLabel.font = font
+        return self
+    }
+    
     func setTextFont(font: UIFont)->Self {
         textLabel.font = font
         

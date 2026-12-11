@@ -297,6 +297,8 @@ class WisdomHUDActionContext {
     fileprivate(set) var labelFont: WisdomHUDFont?
 
     fileprivate(set) var labelColor: WisdomHUDColor?
+    
+    fileprivate(set) var titleFont: WisdomHUDFont?
 }
 
 extension WisdomHUDActionContext {
@@ -307,6 +309,24 @@ extension WisdomHUDActionContext {
 }
 
 extension WisdomHUDActionContext: WisdomHUDActionContextable {
+    
+    func setTitleFont(font: UIFont) -> Self {
+        if Thread.isMainThread {
+            doTitleFont()
+        }else {
+            DispatchQueue.main.async { doTitleFont() }
+        }
+
+        func doTitleFont(){
+            if let coverVI = coverView as? WisdomHUDCoverView {
+                self.titleFont = nil
+                _=coverVI.setTitleFont(font: font)
+            }else {
+                self.titleFont = font
+            }
+        }
+        return self
+    }
     
     func setLeftAction(textColor: WisdomHUDColor?, textFont: WisdomHUDFont?)->Self{
         if textColor==nil && textFont==nil { return self }

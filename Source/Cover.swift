@@ -170,6 +170,11 @@ extension WisdomHUDCoverView: @MainActor WisdomHUDProgreContextable {
 
 extension WisdomHUDCoverView: @MainActor WisdomHUDActionContextable {
     
+    func setTitleFont(font: UIFont) -> Self {
+        _=actionView?.setTitleFont(font: font)
+        return self
+    }
+    
     func setLeftAction(textColor: WisdomHUDColor?, textFont: WisdomHUDFont?)->Self {
         _=actionView?.setLeftAction(textColor: textColor, textFont: textFont)
         return self
