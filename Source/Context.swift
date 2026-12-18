@@ -310,7 +310,7 @@ extension WisdomHUDActionContext {
 
 extension WisdomHUDActionContext: WisdomHUDActionContextable {
     
-    func setTitleFont(font: UIFont) -> Self {
+    func setTitleFont(font: WisdomHUDFont) -> Self {
         if Thread.isMainThread {
             doTitleFont()
         }else {

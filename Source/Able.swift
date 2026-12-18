@@ -349,7 +349,7 @@ public protocol WisdomHUDLogable {
     
     // Set the Action Context Title UIFont
     @discardableResult
-    @objc func setTitleFont(font: UIFont)->Self
+    @objc func setTitleFont(font: WisdomHUDFont)->Self
     
     // Set the Action Context Text UIFont
     @discardableResult

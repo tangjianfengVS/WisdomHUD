@@ -275,6 +275,11 @@ extension WisdomHUDMacActionView {
         return self
     }
 
+    func setTitleFont(font: NSFont) -> Self {
+        titleLabel.font = font
+        return self
+    }
+
     func setTextFont(font: NSFont) -> Self {
         textLabel.font = font
         // 对齐 iOS:正文带 lineSpacing=2.5 的富文本(NSTextField 行距只能走 attributedString)
