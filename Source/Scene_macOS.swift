@@ -183,11 +183,11 @@ final class WisdomHUDMacSceneView: NSView {
 
         layoutSubtreeIfNeeded()
         let textBounds = textLabel.intrinsicContentSize
-        if textBounds.width + 15 * 2 >= widthConstraint.constant {
-            widthConstraint.constant = textBounds.width + 15 * 2
+        if textBounds.width + 13 * 2 >= widthConstraint.constant {
+            widthConstraint.constant = textBounds.width + 13 * 2
         }
-        if textBounds.height + 10 * 2 >= heightConstraint.constant {
-            heightConstraint.constant = textBounds.height + 10 * 2
+        if textBounds.height + 8 * 2 >= heightConstraint.constant {
+            heightConstraint.constant = textBounds.height + 8 * 2
         }
     }
 
