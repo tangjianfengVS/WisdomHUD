@@ -258,6 +258,11 @@ extension WisdomHUDMacCore {
             let cover = WisdomHUDMacCoverView()
             cover.setWisdomTag(WisdomHUDCoverTag)
             cover.Wisdom_setBackgroundColor(WisdomCoverBackgColor)
+            // 新 cover 是默认的全屏可拦截状态；若上一个 cover 是 focusing（已把 panel 设为鼠标穿透），
+            // 这里必须恢复，否则新的非 focusing 遮罩会挡不住点击。
+            if let panel = rootVI.window as? NSPanel {
+                panel.ignoresMouseEvents = false
+            }
             rootVI.addSubview(cover)
             rootVI.wisdom_addConstraint(with: cover,
                                         topView: rootVI, leftView: rootVI,

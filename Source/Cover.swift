@@ -107,6 +107,17 @@ extension WisdomHUDCoverView: @MainActor WisdomHUDContextable {
             if cur_sceneView.hudStyle != .text{
                 cur_sceneView.set_imageContentSize()
             }
+            
+            #if os(macOS)
+            // macOS 适配：HUD 挂在一个铺满宿主窗口的 NSPanel 子窗口里。
+            // 上面只把 cover 缩小、背景透明，视觉上聚焦了，但 panel 窗口本身仍覆盖整个宿主窗口
+            // 且 ignoresMouseEvents = false，空白 contentView 会拦截所有鼠标事件，
+            // 背后页面点不动（仍表现为全屏遮盖）。聚焦时让 panel 鼠标穿透，点击透传给宿主窗口。
+            // 下一次非聚焦 HUD 新建 cover 时会在 createCoverView 里恢复为 false。
+            if let panel = window as? NSPanel {
+                panel.ignoresMouseEvents = true
+            }
+            #endif
         }
         return self
     }
